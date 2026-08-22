@@ -17,6 +17,7 @@ class PagedListController<T> extends ChangeNotifier {
   bool _loading = false;
   bool _loadingMore = false;
   String? _error;
+  bool _disposed = false;
 
   bool get loading => _loading;
   bool get loadingMore => _loadingMore;
@@ -24,10 +25,20 @@ class PagedListController<T> extends ChangeNotifier {
   bool get hasMore => _page < _pages;
   bool get isEmpty => items.isEmpty && !_loading;
 
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
   Future<void> refresh() async {
     _loading = true;
     _error = null;
-    notifyListeners();
+    _notify();
     try {
       final result = await _fetch(1);
       items
@@ -39,14 +50,14 @@ class PagedListController<T> extends ChangeNotifier {
       _error = e.toString();
     } finally {
       _loading = false;
-      notifyListeners();
+      _notify();
     }
   }
 
   Future<void> loadNext() async {
-    if (_loadingMore || !hasMore) return;
+    if (_loadingMore || !hasMore || _disposed) return;
     _loadingMore = true;
-    notifyListeners();
+    _notify();
     try {
       final result = await _fetch(_page + 1);
       items.addAll(result.items);
@@ -56,7 +67,7 @@ class PagedListController<T> extends ChangeNotifier {
       _error = e.toString();
     } finally {
       _loadingMore = false;
-      notifyListeners();
+      _notify();
     }
   }
 }
