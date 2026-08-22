@@ -1,0 +1,39 @@
+name: otakudesk_app
+description: "OTAKUDESK — premium anime & manga platform (Android). Powered by the shared OTAKUDESK backend."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.6.1
+
+  # Networking
+  dio: ^5.7.0
+
+  # Local persistence (favorites, history, settings)
+  shared_preferences: ^2.3.3
+
+  # Images
+  cached_network_image: ^3.4.1
+
+  # Open external links (trailers, watch sources, socials)
+  url_launcher: ^6.3.1
+
+  # Date formatting
+  intl: ^0.19.0
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
