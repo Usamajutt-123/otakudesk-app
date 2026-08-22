@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/catalog.dart';
 import '../providers/providers.dart';
-import '../widgets/catalog_cards.dart';
 import '../widgets/common.dart';
 import 'anime_detail_screen.dart';
 import 'manga_detail_screen.dart';

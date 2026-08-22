@@ -6,7 +6,6 @@ import '../models/library_item.dart';
 import '../providers/library_providers.dart';
 import '../providers/providers.dart';
 import '../widgets/common.dart';
-import 'anime_detail_screen.dart';
 
 class MangaDetailScreen extends ConsumerStatefulWidget {
   const MangaDetailScreen({super.key, required this.slug});
@@ -266,7 +265,7 @@ class _Characters extends StatelessWidget {
 class _Relations extends StatelessWidget {
   const _Relations({required this.relations});
 
-  final List<Relation> relations;
+  final List<MangaRelation> relations;
 
   @override
   Widget build(BuildContext context) {
@@ -282,11 +281,13 @@ class _Relations extends StatelessWidget {
           const SizedBox(height: 10),
           ...relations.map((r) => ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-                leading: SizedBox(width: 40, height: 56, child: PosterImage(url: r.anime.posterUrl, borderRadius: 8)),
-                title: Text(r.anime.displayTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+                leading: r.posterUrl != null
+                    ? SizedBox(width: 40, height: 56, child: PosterImage(url: r.posterUrl, borderRadius: 8))
+                    : const SizedBox(width: 40, height: 56, child: Icon(Icons.auto_stories_outlined)),
+                title: Text(r.displayTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
                 subtitle: Text(r.relation ?? ''),
-                onTap: r.anime.slug != null
-                    ? () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => AnimeDetailScreen(slug: r.anime.slug)))
+                onTap: r.slug != null
+                    ? () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => MangaDetailScreen(slug: r.slug)))
                     : null,
               )),
         ],
@@ -298,7 +299,7 @@ class _Relations extends StatelessWidget {
 class _Recommendations extends StatelessWidget {
   const _Recommendations({required this.recommendations});
 
-  final List<Recommendation> recommendations;
+  final List<MangaRecommendation> recommendations;
 
   @override
   Widget build(BuildContext context) {
@@ -342,7 +343,7 @@ class _Recommendations extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 6),
-                      Text(r.titleEnglish ?? r.title ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                      Text(r.displayTitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
                     ],
                   ),
                 );

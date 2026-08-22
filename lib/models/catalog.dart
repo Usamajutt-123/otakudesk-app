@@ -409,13 +409,82 @@ class Manga {
       );
 }
 
+/// A related manga (resolved from the backend; slug may be null for entries
+/// not in the catalog, in which case only the title + relation are shown).
+class MangaRelation {
+  final String? relation;
+  final String? slug;
+  final String? title;
+  final String? titleEnglish;
+  final String? posterUrl;
+  final String? type;
+  final String? status;
+  final double? score;
+  final int? year;
+
+  const MangaRelation({
+    this.relation,
+    this.slug,
+    this.title,
+    this.titleEnglish,
+    this.posterUrl,
+    this.type,
+    this.status,
+    this.score,
+    this.year,
+  });
+
+  String get displayTitle => titleEnglish?.isNotEmpty == true ? titleEnglish! : (title ?? 'Unknown');
+
+  factory MangaRelation.fromJson(Map<String, dynamic> j) => MangaRelation(
+        relation: _s(j['relation']),
+        slug: _s(j['slug']),
+        title: _s(j['title']),
+        titleEnglish: _s(j['title_english']),
+        posterUrl: _s(j['poster_url']),
+        type: _s(j['type']),
+        status: _s(j['status']),
+        score: _d(j['score']),
+        year: _i(j['year']),
+      );
+}
+
+class MangaRecommendation {
+  final String? slug;
+  final String? title;
+  final String? titleEnglish;
+  final String? posterUrl;
+  final double? score;
+  final int? year;
+
+  const MangaRecommendation({
+    this.slug,
+    this.title,
+    this.titleEnglish,
+    this.posterUrl,
+    this.score,
+    this.year,
+  });
+
+  String get displayTitle => titleEnglish?.isNotEmpty == true ? titleEnglish! : (title ?? 'Unknown');
+
+  factory MangaRecommendation.fromJson(Map<String, dynamic> j) => MangaRecommendation(
+        slug: _s(j['slug']),
+        title: _s(j['title']),
+        titleEnglish: _s(j['title_english']),
+        posterUrl: _s(j['poster_url']),
+        score: _d(j['score']),
+        year: _i(j['year']),
+      );
+}
+
 class MangaDetail {
   final Manga manga;
   final String? description;
   final List<String> altTitles;
   final List<Character> characters;
-  final List<Relation> relations;
-  final List<Recommendation> recommendations;
+  final List<MangaRelation> relations;
+  final List<MangaRecommendation> recommendations;
   final List<dynamic> externalLinks;
   final int? viewCount;
 
@@ -435,8 +504,8 @@ class MangaDetail {
         description: _s(j['description']),
         altTitles: _list<String>(j['alt_titles']),
         characters: _list<dynamic>(j['characters']).whereType<Map>().map((c) => Character.fromJson(Map<String, dynamic>.from(c))).toList(),
-        relations: _list<dynamic>(j['relations']).whereType<Map>().map((r) => Relation.fromJson(Map<String, dynamic>.from(r))).toList(),
-        recommendations: _list<dynamic>(j['recommendations']).whereType<Map>().map((r) => Recommendation.fromJson(Map<String, dynamic>.from(r))).toList(),
+        relations: _list<dynamic>(j['relations']).whereType<Map>().map((r) => MangaRelation.fromJson(Map<String, dynamic>.from(r))).toList(),
+        recommendations: _list<dynamic>(j['recommendations']).whereType<Map>().map((r) => MangaRecommendation.fromJson(Map<String, dynamic>.from(r))).toList(),
         externalLinks: _list<dynamic>(j['external_links']),
         viewCount: _i(j['view_count']),
       );
